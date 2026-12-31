@@ -133,7 +133,7 @@ const conta=()=>{const g=+$('#gente').value,d=$('#form').elements.dur.value,m=$(
  $('#nGente').textContent=g;$('#gente').style.setProperty('--v',(g-5)/195*100+'%');$('#litros').textContent=L;
  $('#inclui').textContent=m?`com ${Math.round(l-base)} L de margem`:'sem margem';
  const lista=[a&&pl(a,50),b&&pl(b,30)].filter(Boolean).join(' e '),reais=val.toLocaleString('pt-BR',{minimumFractionDigits:2});
- $('#frase').innerHTML=`<b>${lista}.</b> Rende aproximadamente ${cop} copos de 400\u00a0ml.${ice?` <b>R$\u00a0${reais} à vista.</b> O preço é o mesmo no morango e no limão.`:vin?` <b>Total:\u00a0R$\u00a0${reais}.</b>`:''}`;
+ $('#frase').innerHTML=`<b>${lista}.</b> Rende aproximadamente ${cop} copos de 400\u00a0ml.${ice?` <b>R$\u00a0${reais} à vista.</b> O preço é o mesmo no morango e no limão.`:vin?` <b>R$\u00a0${reais} à vista.</b>`:''}`;
  $('#obs').textContent=`Os litros por pessoa são calculados para cada tipo de bebida. Nesta escolha: ${nf(TX[d]*FT[t]/100)}\u00a0L por pessoa${m?', mais a margem':''}.`;
  $('.res').style.setProperty('--nivel',18+Math.min(1,l/575)*32+'%');$('.res').dataset.t=t;$('.calc').dataset.t=t;
  const k=$('#kegs'),chave=t+a+'-'+b;if(k.dataset.k!==chave){k.dataset.k=chave;const f=(s,c)=>`<img${c?` class="${c}"`:''} src="/img/${s}.webp" alt="">`;

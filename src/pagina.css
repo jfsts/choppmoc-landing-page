@@ -147,7 +147,7 @@ h1 .a,h1 .c{left:var(--lado)}h1 .b,h1 .d{right:var(--lado)}
 .precos svg{width:22px;height:22px;flex:none;color:#0A7A32}
 .precos b{margin-left:auto;font-size:21px;font-weight:700;white-space:nowrap}
 .pn .nota{font-size:15px;margin:0}
-.vin .precos{margin:auto 0 0;padding-top:22px}
+.vin .precos{margin:auto 0 16px;padding-top:22px}
 @media(hover:hover){.pn:hover .foto>img{transform:translateY(-10px) scale(1.02)}}
 
 /* o chopp */
