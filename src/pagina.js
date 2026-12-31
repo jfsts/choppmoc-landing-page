@@ -3,7 +3,7 @@ const ZAP='https://wa.me/5538998606066?text=',PADRAO='Olá, gostaria de um orça
 $$('.zap').forEach(a=>{a.href=ZAP+encodeURIComponent(PADRAO);a.target='_blank';a.rel='noopener'});
 const sabor=()=>$('[name=sabor]:checked').value;
 $$('[data-zap]').forEach(a=>{a.href=ZAP+encodeURIComponent(a.dataset.zap);a.target='_blank';a.rel='noopener'});
-const gelo=()=>{$('#gel').dataset.s=sabor()==='limão'?'limao':'morango';$$('.precos a').forEach(a=>{a.href=ZAP+encodeURIComponent(`Olá, quero encomendar 1 barril de ${a.dataset.l} L do Ice Jazz sabor ${sabor()} (R$ ${a.dataset.v}).`);a.target='_blank';a.rel='noopener'})};$$('[name=sabor]').forEach(i=>i.addEventListener('change',gelo));gelo();
+const gelo=()=>{$('#gel').dataset.s=sabor()==='limão'?'limao':'morango';$$('#gel .precos a').forEach(a=>{a.href=ZAP+encodeURIComponent(`Olá, quero encomendar 1 barril de ${a.dataset.l} L do Ice Jazz sabor ${sabor()} (R$ ${a.dataset.v}).`);a.target='_blank';a.rel='noopener'})};$$('[name=sabor]').forEach(i=>i.addEventListener('change',gelo));gelo();
 /* se o celular usa letra maior, os títulos mantêm a medida e só o texto cresce */
 const sd=document.body.appendChild(Object.assign(document.createElement('span'),{className:'sonda',textContent:'M'}));sd.ariaHidden='true';const ajusta=()=>{const k=sd.offsetHeight/100;document.documentElement.style.setProperty('--k',k>1.01?1/k:1)};ajusta();new ResizeObserver(ajusta).observe(sd);
 const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -123,26 +123,26 @@ if(!calmo){const c=$('#bolhas'),g=c.getContext('2d'),B=Array.from({length:34},()
 
 /* calculadora. Ecobier: mesma conta do site atual. Vinho e Ice Jazz: 20% menos por pessoa. */
 const TX={curta:1,media:1.5,longa:2.5},NM={curta:'curta (até 4h)',media:'média (4 a 6h)',longa:'longa (6h ou mais)'};
-const FT={eco:100,vinho:80,morango:80,limao:80},NB={eco:'Chopp Ecobier',vinho:'Chopp de vinho Haller',morango:'Ice Jazz morango',limao:'Ice Jazz limão'},PR=[710,490];
+const FT={eco:100,vinho:80,morango:80,limao:80},NB={eco:'Chopp Ecobier',vinho:'Chopp de vinho Haller',morango:'Ice Jazz morango',limao:'Ice Jazz limão'},PR={ice:[710,490],vinho:[890,549]};
 const barris=l=>{let a=Math.floor(l/50),r=l-a*50,b=0;if(r>0){if(r<=30)b=1;else a++}return[a,b]};
-/* Ice Jazz: a combinação de 50 L e 30 L que cobre os litros pelo menor valor; no empate, a que sobra menos */
-const barrisIce=l=>{let m;for(let a=0;a<=Math.ceil(l/50);a++){const b=Math.max(0,Math.ceil((l-a*50)/30)),v=a*PR[0]+b*PR[1],q=a*50+b*30;if(!m||v<m.v||v===m.v&&q<m.q)m={a,b,v,q}}return[m.a,m.b]};
+/* Vinho e Ice Jazz: a combinação de 50 L e 30 L que cobre os litros pelo menor valor; no empate, a que sobra menos */
+const barrisValor=(l,P)=>{let m;for(let a=0;a<=Math.ceil(l/50);a++){const b=Math.max(0,Math.ceil((l-a*50)/30)),v=a*P[0]+b*P[1],q=a*50+b*30;if(!m||v<m.v||v===m.v&&q<m.q)m={a,b,v,q}}return[m.a,m.b]};
 const pl=(n,t)=>`${n} ${n===1?'barril':'barris'} de\u00a0${t}\u00a0L`,nf=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
-const calcula=(g,d,m,t)=>{const base=g*TX[d]*FT[t]/100,bruto=m?base*1.15:base,l=t==='eco'?bruto:Math.round(bruto*1e6)/1e6,ice=t==='morango'||t==='limao',L=t==='eco'?Math.round(l):Math.ceil(l),[a,b]=t==='vinho'?[0,0]:ice?barrisIce(L):barris(l);return{base,l,L,a,b,ice,vin:t==='vinho',cop:Math.floor((a*50+b*30)*1000/400),val:a*PR[0]+b*PR[1]}};
+const calcula=(g,d,m,t)=>{const base=g*TX[d]*FT[t]/100,bruto=m?base*1.15:base,l=t==='eco'?bruto:Math.round(bruto*1e6)/1e6,ice=t==='morango'||t==='limao',L=t==='eco'?Math.round(l):Math.ceil(l),P=ice?PR.ice:PR[t],[a,b]=P?barrisValor(L,P):barris(l);return{base,l,L,a,b,ice,vin:t==='vinho',cop:Math.floor((a*50+b*30)*1000/400),val:P?a*P[0]+b*P[1]:0}};
 const conta=()=>{const g=+$('#gente').value,d=$('#form').elements.dur.value,m=$('#margem').checked,t=$('#form').elements.tipo.value,nome=NB[t],{base,l,L,a,b,ice,vin,cop,val}=calcula(g,d,m,t);
  $('#nGente').textContent=g;$('#gente').style.setProperty('--v',(g-5)/195*100+'%');$('#litros').textContent=L;
  $('#inclui').textContent=m?`com ${Math.round(l-base)} L de margem`:'sem margem';
  const lista=[a&&pl(a,50),b&&pl(b,30)].filter(Boolean).join(' e '),reais=val.toLocaleString('pt-BR',{minimumFractionDigits:2});
- $('#frase').innerHTML=vin?`<b>${L} L de chopp de vinho.</b> O tamanho e o valor do barril Haller são sob consulta.`:`<b>${lista}.</b> Rende aproximadamente ${cop} copos de 400\u00a0ml.${ice?` <b>R$\u00a0${reais} à vista.</b> O preço é o mesmo no morango e no limão.`:''}`;
+ $('#frase').innerHTML=`<b>${lista}.</b> Rende aproximadamente ${cop} copos de 400\u00a0ml.${ice?` <b>R$\u00a0${reais} à vista.</b> O preço é o mesmo no morango e no limão.`:vin?` <b>Total:\u00a0R$\u00a0${reais}.</b>`:''}`;
  $('#obs').textContent=`Os litros por pessoa são calculados para cada tipo de bebida. Nesta escolha: ${nf(TX[d]*FT[t]/100)}\u00a0L por pessoa${m?', mais a margem':''}.`;
  $('.res').style.setProperty('--nivel',18+Math.min(1,l/575)*32+'%');$('.res').dataset.t=t;$('.calc').dataset.t=t;
- const k=$('#kegs'),chave=vin?'v':t+a+'-'+b;if(k.dataset.k!==chave){k.dataset.k=chave;const f=(s,c)=>`<img${c?` class="${c}"`:''} src="/img/${s}.webp" alt="">`;
-  k.lista=vin?[f('barril-haller','h')]:ice?[...Array(a).fill(f('barril-'+t)),...Array(b).fill(f('barril-'+t,'i'))]:[...Array(a).fill(f('barril50')),...Array(b).fill(f('barril30','p'))];k.dataset.r='';enc()}
+ const k=$('#kegs'),chave=t+a+'-'+b;if(k.dataset.k!==chave){k.dataset.k=chave;const f=(s,c)=>`<img${c?` class="${c}"`:''} src="/img/${s}.webp" alt="">`;
+  k.lista=vin?[...Array(a).fill(f('barril-haller-c')),...Array(b).fill(f('barril-haller-c','i'))]:ice?[...Array(a).fill(f('barril-'+t)),...Array(b).fill(f('barril-'+t,'i'))]:[...Array(a).fill(f('barril50')),...Array(b).fill(f('barril30','p'))];k.dataset.r='';enc()}
  if($('#ex').dataset.t!==t){$('#ex').dataset.t=t;const q=x=>nf(x*FT[t]/100);$('#exn').textContent=`${nome}: ${q(1.5)} a ${q(2)} L por pessoa.`;
   $('#ex').innerHTML=[10,20,30,50].map(p=>`<li><span>${p} pessoas</span><span class="bar"><i style="width:${2*p*FT[t]/100}%"></i></span><b>${q(1.5*p)} a ${q(2*p)} L</b></li>`).join('')}
- $('#pedir').href=ZAP+encodeURIComponent(`Olá, gostaria de um orçamento para ${nome}! São ${g} pessoas, festa ${NM[d]}. A calculadora indicou ${L} L${vin?'':': '+lista}.`)};
+ $('#pedir').href=ZAP+encodeURIComponent(`Olá, gostaria de um orçamento para ${nome}! São ${g} pessoas, festa ${NM[d]}. A calculadora indicou ${L} L: ${lista}.`)};
 /* barris do resultado: um só pode cobrir 14% do vizinho, para a marca aparecer inteira; se não couber, abre outra fileira */
-const enc=()=>{const k=$('#kegs'),n=k.lista.length,w=k.clientWidth,cap=Math.min(250,Math.max(170,innerWidth*.17)),ov=.14,pr=k.dataset.k.startsWith('eco')?.729:0.669;let m={h:0};
+const enc=()=>{const k=$('#kegs'),n=k.lista.length,w=k.clientWidth,cap=Math.min(250,Math.max(170,innerWidth*.17)),ov=.14,pr={eco:.729,vin:1.158}[k.dataset.k.slice(0,3)]||.669;let m={h:0};
  for(let r=1;r<=3&&r<=n;r++){const c=Math.ceil(n/r),h=Math.min(cap,(cap*1.24-10*(r-1))/r,w/(pr*(c-ov*(c-1))));if(h>m.h+1)m={h,r,c}}
  k.style.setProperty('--h',m.h+'px');k.style.setProperty('--ov',Math.max(-ov*pr*m.h,Math.min(8,(w-pr*m.h*m.c)/Math.max(1,m.c-1)))+'px');
  if(k.dataset.r!==''+m.r){k.dataset.r=m.r;const q=k.lista.slice(),o=[];for(let i=m.r;i;i--)o.push(`<div>${q.splice(0,Math.floor(q.length/i)).join('')}</div>`);k.innerHTML=o.join('')}};

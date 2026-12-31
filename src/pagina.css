@@ -146,6 +146,7 @@ h1 .a,h1 .c{left:var(--lado)}h1 .b,h1 .d{right:var(--lado)}
 .precos svg{width:22px;height:22px;flex:none;color:#0A7A32}
 .precos b{margin-left:auto;font-size:21px;font-weight:700;white-space:nowrap}
 .pn .nota{font-size:15px;margin:0}
+.vin .precos{margin:auto 0 0;padding-top:22px}
 @media(hover:hover){.pn:hover .foto>img{transform:translateY(-10px) scale(1.02)}}
 
 /* o chopp */
@@ -214,7 +215,7 @@ input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;bac
 .kegs{--cap:clamp(170px,17vw,250px);flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;gap:10px;min-height:calc(1.24*var(--cap) + 26px);padding-top:26px}
 .kegs div{display:flex;align-items:end;justify-content:center}
 .kegs img{height:var(--h,var(--cap));width:auto;max-width:none;filter:drop-shadow(0 10px 10px #0006);animation:cai .5s cubic-bezier(.3,1.4,.5,1) backwards}
-.kegs img.i{height:calc(.82*var(--h,var(--cap)))}.kegs img.h{height:clamp(150px,15vw,220px)}
+.kegs img.i{height:calc(.82*var(--h,var(--cap)))}
 .res[data-t=vinho] .liq{--es:#FBE3E8;background:linear-gradient(#D5103F,#A00630 45%,#5E031C)}.res[data-t=morango] .liq{--es:#FFEBEC;background:linear-gradient(#FF4A6B,#E4103F 55%,#A80030)}.res[data-t=limao] .liq{--es:#FAFFEA;background:linear-gradient(#C4EE3A,#7ECB1C 55%,#3E9414)}
 .kegs img.p{height:calc(.629*var(--h,var(--cap)))}
 .kegs img+img{margin-left:var(--ov,8px)}
