@@ -1,16 +1,37 @@
-# React + Vite
+# Site da Chopp Moc
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Página única, feita com Vite.
 
-Currently, two official plugins are available:
+## Rodar no computador
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Abra http://localhost:5174.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Publicar
 
-## Expanding the ESLint configuration
+```bash
+npm run deploy
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+O comando gera a pasta `dist`, envia para o S3 e limpa o cache do CloudFront.
+
+## Onde fica cada coisa
+
+- `index.html`: textos, seções, SEO.
+- `src/pagina.css`: visual.
+- `src/pagina.js`: abertura do barril, menu, sabores do Ice Jazz e calculadora.
+- `public/img`: imagens dos produtos, logos e fotos da fábrica.
+- `public/quadros`: quadros da animação do barril (`m` celular, `g` computador, `x` alta definição).
+- `public/fontes`: Big Shoulders Display e Instrument Sans.
+
+## O que se muda com mais frequência
+
+- **Preços do Ice Jazz:** em `index.html` (`class="precos"`, no texto e em `data-v`) e em `src/pagina.js` (`PR=[710,490]`, barris de 50 L e 30 L).
+- **Litros por pessoa:** em `src/pagina.js`, `TX` (por duração da festa) e `FT` (percentual por bebida).
+- **Barril de vinho Haller:** aparece como "sob consulta" em `index.html` e na função `conta` de `src/pagina.js`.
+
+A versão anterior, em React, continua em `src/App.jsx` e `src/components`, mas não é mais usada pela página.
