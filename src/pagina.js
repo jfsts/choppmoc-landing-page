@@ -1,6 +1,11 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ZAP='https://wa.me/5538998606066?text=',PADRAO='Olá, gostaria de um orçamento para Chopp!';
 $$('.zap').forEach(a=>{a.href=ZAP+encodeURIComponent(PADRAO);a.target='_blank';a.rel='noopener'});
+/* Google Ads + Analytics: todo clique em link do WhatsApp conta como conversão, com a origem (id do bloco onde está o botão) */
+const gt=(...a)=>{if(typeof window.gtag==='function')window.gtag(...a)};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const origem=a.id||a.closest('[id]')?.id||'pagina';
+ if(a.href.includes('wa.me/')){gt('event','conversion',{send_to:'AW-811654947/bUeUCOyU05IcEKO-g4MD'});gt('event','whatsapp_click',{event_category:'contato',event_label:origem,value:1})}
+ else if(/google\.com\/maps|instagram\.com/.test(a.href))gt('event','click',{event_category:'link_click',event_label:origem+(a.href.includes('maps')?'_maps':'_instagram'),link_url:a.href})},true);
 const sabor=()=>$('[name=sabor]:checked').value;
 $$('[data-zap]').forEach(a=>{a.href=ZAP+encodeURIComponent(a.dataset.zap);a.target='_blank';a.rel='noopener'});
 const gelo=()=>{$('#gel').dataset.s=sabor()==='limão'?'limao':'morango';$$('#gel .precos a').forEach(a=>{a.href=ZAP+encodeURIComponent(`Olá, quero encomendar 1 barril de ${a.dataset.l} L do Ice Jazz sabor ${sabor()} (R$ ${a.dataset.v}).`);a.target='_blank';a.rel='noopener'})};$$('[name=sabor]').forEach(i=>i.addEventListener('change',gelo));gelo();
@@ -10,7 +15,7 @@ const calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const alto=matchMedia('(max-width:860px),(max-aspect-ratio:1/1)');
 
 /* idade */
-const gate=$('#idade'),fundo=['#topo','#menu','#barra','#mapa','main'].map($);
+const gate=$('#idade'),fundo=['#topo','#menu','#barra','#volta','#mapa','main'].map($);
 let passou=false;try{passou=sessionStorage.getItem('cm18')==='1'}catch(e){}
 const trava=v=>{fundo.forEach(e=>e.inert=v);document.documentElement.style.overflow=v?'hidden':''};
 if(passou)gate.hidden=true;else{trava(true);$('#sim').focus({preventScroll:true})}
@@ -25,7 +30,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')men(false)});
 
 /* ir para um item: o título para logo abaixo da barra do topo, medida no próprio aparelho, e o ponto é conferido de novo depois que a página assenta */
 let viagem=0;
-const ponto=h=>{if(h==='#inicio')return 0;const s=$(h),a=s.querySelector('[data-alvo]')||s.querySelector('h2'),b=$('#topo').getBoundingClientRect().bottom,f=Math.min(48,Math.max(20,innerWidth*.025));return Math.max(0,Math.min(document.documentElement.scrollHeight-document.documentElement.clientHeight,Math.round(a.getBoundingClientRect().top+scrollY-b-f)))};
+const ponto=h=>{if(h==='#inicio')return 0;const s=$(h),lg=!alto.matches&&s.querySelector('[data-alvo-largo]'),a=lg||s.querySelector('[data-alvo]')||s.querySelector('h2'),b=$('#topo').getBoundingClientRect().bottom,f=lg?0:Math.min(48,Math.max(20,innerWidth*.025));return Math.max(0,Math.min(document.documentElement.scrollHeight-document.documentElement.clientHeight,Math.round(a.getBoundingClientRect().top+scrollY-b-f)))};
 const ir=(h,modo)=>{const v=++viagem;let y=-1,quieto=0,fim=0;const inicio=performance.now();requestAnimationFrame(()=>{if(v!==viagem)return;scrollTo({top:ponto(h),behavior:modo||(calmo?'instant':'smooth')});
  const vigia=t=>{if(v!==viagem)return;quieto=Math.abs(scrollY-y)<1?quieto+1:0;y=scrollY;if(quieto>7&&t-inicio>250){const q=ponto(h);if(Math.abs(q-scrollY)>1){scrollTo({top:q,behavior:'instant'});quieto=0;fim=0}else if(!fim)fim=t;else if(t-fim>1500)return}if(t-inicio<9000)requestAnimationFrame(vigia)};requestAnimationFrame(vigia)});
  acorda(h);[1600,3200].forEach(ms=>setTimeout(()=>{if(v!==viagem)return;const q=ponto(h);if(Math.abs(q-scrollY)>1&&Math.abs(y-scrollY)<2)scrollTo({top:q,behavior:'instant'});acorda(h);pede();cutuca(v)},ms))};
@@ -43,7 +48,10 @@ addEventListener('touchmove',e=>{if(dedo&&Math.hypot(e.touches[0].clientX-dedo[0
 addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>2)larga()},op);
 addEventListener('keydown',e=>{if(['ArrowUp','ArrowDown','PageUp','PageDown','Home','End'].includes(e.key)&&!e.target.closest?.('input'))larga()},op);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||a.hash.length<2||e.ctrlKey||e.metaKey||e.shiftKey)return;const s=$(a.hash);if(!s)return;e.preventDefault();men(false);try{history.pushState(null,'',a.hash)}catch(x){}ir(a.hash);const f=s.querySelector('h2,h1');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}});
-const chega=()=>{if(location.hash.length>1&&/^#[a-z]+$/.test(location.hash)&&$(location.hash))ir(location.hash,'instant')};addEventListener('load',chega);addEventListener('hashchange',chega);$('#sim').addEventListener('click',chega);
+/* âncoras da página antiga (sitelinks do Google Ads, links salvos) levam para a seção equivalente */
+const ANTIGA={'#hero':'#inicio','#features':'#chopps','#calculator':'#calculadora','#gallery':'#industria','#testimonials':'#depoimentos','#contact':'#contato'};
+const velha=()=>{const n=ANTIGA[location.hash];if(n)try{history.replaceState(null,'',n)}catch(x){location.hash=n}};velha();
+const chega=()=>{velha();if(location.hash.length>1&&/^#[a-z]+$/.test(location.hash)&&$(location.hash))ir(location.hash,'instant')};addEventListener('load',chega);addEventListener('hashchange',chega);$('#sim').addEventListener('click',chega);
 
 /* quadros do barril */
 const N=61,pasta=innerWidth*Math.min(devicePixelRatio||1,2)<=900?'m':'g',qd=Array(N),tela=$('#tela'),cx=tela.getContext('2d');
@@ -67,7 +75,7 @@ const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));r
 const tem=(el,v)=>el.classList.toggle('vis',v);[$('h1'),pe,den,can,pcs,$('#abrir')].forEach(e=>e.classList.add('q'));
 const ESPUMA=.15;let W=0,H=0,alvo=0,s=-1,mx=0,mxa=0,gira=0;
 /* no celular a caneca desce (e, se preciso, encolhe) para a espuma ficar abaixo do título */
-let foge=[0,0];const mede=()=>{W=pal.clientWidth;H=pal.clientHeight;posPecas();if(alto.matches){const h=cena.offsetHeight,t=can.offsetTop+$('#caneca h2').offsetHeight+16,pre=t-(cena.offsetTop+ESPUMA*h),d=Math.max(H*.02,Math.min(pre,.15*h));foge=[d,Math.max(-.3,Math.min(0,-(pre-d)/((1-ESPUMA)*h)))]}s=-1;pede()};
+let foge=[0,0];const mede=()=>{document.documentElement.style.setProperty('--ht',$('#topo').offsetHeight+'px');W=pal.clientWidth;H=pal.clientHeight;posPecas();if(alto.matches){const h=cena.offsetHeight,t=can.offsetTop+$('#caneca h2').offsetHeight+16,pre=t-(cena.offsetTop+ESPUMA*h),d=Math.max(H*.02,Math.min(pre,.15*h));foge=[d,Math.max(-.3,Math.min(0,-(pre-d)/((1-ESPUMA)*h)))]}s=-1;pede()};
 const posPecas=()=>{const h=cena.offsetHeight,w=cena.offsetWidth,topo=cena.offsetTop,em=alto.matches;
  [...pcs.children].forEach((a,i)=>{const[,,y,m,l]=PECAS[i],fio=em?10:Math.max(50,W*.06),x=m*w;a.style.setProperty('--fio',fio+'px');a.style.top=topo+y*h+'px';
   const ponta=em?Math.max(0,x-10):x;if(l==='e'){a.style.right=Math.min(W/2+ponta-6,W-a.offsetWidth-20)+'px';a.style.left='auto'}else{a.style.left=Math.min(W/2+ponta-6,W-a.offsetWidth-20)+'px';a.style.right='auto'}})};
@@ -95,8 +103,8 @@ const passo=()=>{raf=0;const r=ini.getBoundingClientRect();alvo=cl(-r.top/(r.hei
 let mx0=0;if(!calmo&&matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx0=(e.clientX/innerWidth-.5)*-26;pede()},{passive:true});
 const par=$$('[data-p]').map(e=>[e,...e.dataset.p.split(',').map(Number)]);
 const paralaxe=()=>{if(calmo)return;const h=innerHeight;for(const[e,y,g]of par){const r=e.parentElement.getBoundingClientRect();if(r.bottom<-300||r.top>h+300)continue;const t=cl((r.top+r.height/2-h/2)/(h/2+r.height/2),-1,1);e.style.setProperty('--py',(t*y-(e.closest('.ceu')?y*1.1:0)).toFixed(1)+'px');e.style.setProperty('--pr',(t*g).toFixed(2)+'deg')}};
-const topo=$('#topo'),mapa=$('#mapa'),barra=$('#barra'),secs=$$('main>section'),lk=$$('#mapa a');
-const rola=()=>{pede();const r=ini.getBoundingClientRect(),fora=r.bottom<90;topo.classList.toggle('cheio',fora);mapa.classList.toggle('on',r.bottom<innerHeight*.4);
+const topo=$('#topo'),mapa=$('#mapa'),volta=$('#volta'),barra=$('#barra'),secs=$$('main>section'),lk=$$('#mapa a');
+const rola=()=>{pede();const r=ini.getBoundingClientRect(),fora=r.bottom<90;topo.classList.toggle('cheio',fora);mapa.classList.toggle('on',r.bottom<innerHeight*.4);volta.classList.toggle('on',r.bottom<innerHeight*.4);
  const meio=innerHeight*.5,at=secs.find(x=>{const q=x.getBoundingClientRect();return q.top<=meio&&q.bottom>meio}),pb=innerHeight-50,ab_=secs.find(x=>{const q=x.getBoundingClientRect();return q.top<=pb&&q.bottom>pb});
  lk.forEach(a=>a.classList.toggle('on',!!at&&a.hash==='#'+at.id));barra.dataset.b=ab_?.dataset.b||''};
 addEventListener('scroll',rola,{passive:true});const ro=new ResizeObserver(mede);ro.observe(pal);ro.observe(cena);alto.addEventListener('change',mede);addEventListener('resize',mede);document.fonts?.ready.then(mede);mede();rola();
@@ -123,9 +131,9 @@ if(!calmo){const c=$('#bolhas'),g=c.getContext('2d'),B=Array.from({length:34},()
 
 /* calculadora. Ecobier: mesma conta do site atual. Vinho e Ice Jazz: 20% menos por pessoa. */
 const TX={curta:1,media:1.5,longa:2.5},NM={curta:'curta (até 4h)',media:'média (4 a 6h)',longa:'longa (6h ou mais)'};
-const FT={eco:100,vinho:80,morango:80,limao:80},NB={eco:'Chopp Ecobier',vinho:'Chopp de vinho Haller',morango:'Ice Jazz morango',limao:'Ice Jazz limão'},PR={ice:[710,490],vinho:[890,549]};
+const FT={eco:100,vinho:80,morango:80,limao:80},NB={eco:'Chopp Ecobier',vinho:'Chopp de vinho Haller',morango:'Ice Jazz morango',limao:'Ice Jazz limão'},PR={eco:[645,438],ice:[710,490],vinho:[890,549]};
 const barris=l=>{let a=Math.floor(l/50),r=l-a*50,b=0;if(r>0){if(r<=30)b=1;else a++}return[a,b]};
-/* Vinho e Ice Jazz: a combinação de 50 L e 30 L que cobre os litros pelo menor valor; no empate, a que sobra menos */
+/* Ecobier, vinho e Ice Jazz: a combinação de 50 L e 30 L que cobre os litros pelo menor valor; no empate, a que sobra menos */
 const barrisValor=(l,P)=>{let m;for(let a=0;a<=Math.ceil(l/50);a++){const b=Math.max(0,Math.ceil((l-a*50)/30)),v=a*P[0]+b*P[1],q=a*50+b*30;if(!m||v<m.v||v===m.v&&q<m.q)m={a,b,v,q}}return[m.a,m.b]};
 const pl=(n,t)=>`${n} ${n===1?'barril':'barris'} de\u00a0${t}\u00a0L`,nf=x=>x.toLocaleString('pt-BR',{maximumFractionDigits:2});
 const calcula=(g,d,m,t)=>{const base=g*TX[d]*FT[t]/100,bruto=m?base*1.15:base,l=t==='eco'?bruto:Math.round(bruto*1e6)/1e6,ice=t==='morango'||t==='limao',L=t==='eco'?Math.round(l):Math.ceil(l),P=ice?PR.ice:PR[t],[a,b]=P?barrisValor(L,P):barris(l);return{base,l,L,a,b,ice,vin:t==='vinho',cop:Math.floor((a*50+b*30)*1000/400),val:P?a*P[0]+b*P[1]:0}};
@@ -133,7 +141,7 @@ const conta=()=>{const g=+$('#gente').value,d=$('#form').elements.dur.value,m=$(
  $('#nGente').textContent=g;$('#gente').style.setProperty('--v',(g-5)/195*100+'%');$('#litros').textContent=L;
  $('#inclui').textContent=m?`com ${Math.round(l-base)} L de margem`:'sem margem';
  const lista=[a&&pl(a,50),b&&pl(b,30)].filter(Boolean).join(' e '),reais=val.toLocaleString('pt-BR',{minimumFractionDigits:2});
- $('#frase').innerHTML=`<b>${lista}.</b> Rende aproximadamente ${cop} copos de 400\u00a0ml.${ice?` <b>R$\u00a0${reais} à vista.</b> O preço é o mesmo no morango e no limão.`:vin?` <b>R$\u00a0${reais} à vista.</b>`:''}`;
+ $('#frase').innerHTML=`<b>${lista}.</b> Rende aproximadamente ${cop} copos de 400\u00a0ml.${ice?` <b>R$\u00a0${reais} à vista.</b> O preço é o mesmo no morango e no limão.`:val?` <b>R$\u00a0${reais} à vista.</b>`:''}`;
  $('#obs').textContent=`Os litros por pessoa são calculados para cada tipo de bebida. Nesta escolha: ${nf(TX[d]*FT[t]/100)}\u00a0L por pessoa${m?', mais a margem':''}.`;
  $('.res').style.setProperty('--nivel',18+Math.min(1,l/575)*32+'%');$('.res').dataset.t=t;$('.calc').dataset.t=t;
  const k=$('#kegs'),chave=t+a+'-'+b;if(k.dataset.k!==chave){k.dataset.k=chave;const f=(s,c)=>`<img${c?` class="${c}"`:''} src="/img/${s}.webp" alt="">`;

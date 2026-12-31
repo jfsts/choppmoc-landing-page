@@ -149,6 +149,33 @@ h1 .a,h1 .c{left:var(--lado)}h1 .b,h1 .d{right:var(--lado)}
 .pn .nota{font-size:15px;margin:0}
 .vin .precos{margin:auto 0 16px;padding-top:22px}
 @media(hover:hover){.pn:hover .foto>img{transform:translateY(-10px) scale(1.02)}}
+a.foto{display:block;color:inherit}.pn h3 a{color:inherit;text-decoration:none}
+@media(hover:hover){.pn h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}}
+/* computador: os três cards cabem inteiros abaixo do topo; a foto fica com o espaço que sobra, sem passar de quadrada */
+@media(min-width:861px) and (min-aspect-ratio:1001/1000){
+ .pn{--p:clamp(24px,2.4vw,48px);height:calc(100svh - var(--ht,82px));min-height:560px;padding-bottom:clamp(18px,2.4svh,32px)}
+ .pn .foto{aspect-ratio:auto;flex:1 1 0;min-height:150px;max-height:33.34vw}
+ .pn .foto .so,.pn.gel .foto .so{left:0;right:0;bottom:2%;margin:0 auto;height:96%;width:auto;max-width:94%;object-fit:contain;object-position:50% 100%}
+ .vin .keg{width:auto;height:80%;max-width:72%;object-fit:contain;object-position:0 100%;left:4%;bottom:6%}
+ .pn .sel,.pn.gel .sel img{height:clamp(44px,6.5svh,72px)}.pn .sel{margin:clamp(12px,2svh,24px) 0 clamp(8px,1.4svh,16px)}
+ .pn h3{font-size:calc(var(--k,1)*clamp(38px,3vw,64px))}
+ .pn>p{margin-top:clamp(6px,1svh,12px);font-size:17px}
+ .pn .med{margin:clamp(10px,1.6svh,20px) 0;padding-top:clamp(8px,1.2svh,14px)}
+ .gel fieldset{margin-top:clamp(8px,1.4svh,16px)}.gel .seg{margin-top:6px}.gel .seg label{min-height:42px}
+ .igual{margin-top:clamp(6px,1svh,12px)}
+ .precos{margin:clamp(8px,1.4svh,16px) 0 clamp(8px,1.2svh,12px);gap:8px}.precos a{min-height:50px;padding:6px 18px}
+ .vin .precos{padding-top:clamp(8px,1.4svh,16px)}
+ .pn .nota{font-size:14px}
+ /* os três cards dividem as mesmas linhas: foto, marca, título, texto, opções, preços e nota ficam na mesma altura */
+ @supports (grid-template-rows:subgrid){
+  .trio{grid-template-rows:minmax(150px,1fr) repeat(6,auto);height:calc(100svh - var(--ht,82px));min-height:560px}
+  .pn{display:grid;grid-row:span 7;grid-template-rows:subgrid;height:auto;min-height:0}
+  .pn .foto{grid-row:1;max-height:none;min-height:0}
+  .pn .sel{grid-row:2}.pn h3{grid-row:3}.pn>p:not(.nota){grid-row:4}.pn .opc{grid-row:5}.pn .precos{grid-row:6}.pn .nota{grid-row:7}
+  .pn .sel img{object-position:left bottom}
+  .vin .precos{margin-top:clamp(8px,1.4svh,16px);padding-top:0}
+ }
+}
 
 /* o chopp */
 #chopp{background:var(--espuma);color:var(--tinta);overflow:visible}
@@ -274,8 +301,10 @@ details p{margin-top:16px}
 /* contato */
 #contato{background:radial-gradient(70% 60% at 70% 40%,#3A8460,#215B3E 60%,#17442E);padding-bottom:40px;overflow:hidden;overflow:clip;min-height:calc(100vh + 2vw);min-height:calc(100svh + 2vw)}
 #contato .miolo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px clamp(20px,4vw,70px);align-items:center}
-#contato h2{font-size:calc(var(--k,1)*clamp(56px,9.4vw,180px))}
-#contato .fone{display:inline-block;font-size:calc(var(--k,1)*clamp(46px,6.4vw,122px));text-decoration:none;margin:.42em 0 .3em}
+#contato h2{font-size:calc(var(--k,1)*clamp(56px,min(9.4vw,13svh),180px))}
+/* o telefone fica numa linha só: a letra é limitada pela largura da coluna (o número mede cerca de 6,7 vezes a letra) e pela altura da tela */
+#contato .miolo>div:first-child{container-type:inline-size}
+#contato .fone{display:inline-block;white-space:nowrap;font-size:calc(var(--k,1)*clamp(46px,min(6.4vw,10svh),122px));font-size:min(calc(var(--k,1)*clamp(46px,min(6.4vw,10svh),122px)),14.6cqi);text-decoration:none;margin:.42em 0 .3em}
 #contato .barril{width:100%;max-width:620px;margin:auto;transform:translateY(var(--py,0px)) rotate(var(--pr,0deg));will-change:transform}
 .onde{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:28px 40px;margin-top:clamp(50px,6vw,90px);padding-top:30px;border-top:2px solid #ffffff40}
 .onde h3{font-size:28px;margin-bottom:10px}.onde a{display:inline-block;padding:6px 0;font-weight:600}
@@ -289,6 +318,13 @@ footer .lei{flex:1 1 320px;max-width:62ch}
 /* mapa lateral */
 #mapa{box-shadow:0 0 0 1.5px #D8BA8455;position:fixed;right:calc((var(--lado) - 44px)/2);top:50%;transform:translateY(-50%);z-index:40;background:var(--fundo);border-radius:99px;padding:16px 6px;display:grid;gap:5px;justify-items:center;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 #mapa.on{opacity:1;visibility:visible}
+/* voltar ao início: mesmo círculo das setas da galeria, com o fundo e o anel do mapa */
+#volta{position:fixed;z-index:41;right:max(14px,calc((var(--lado) - 52px)/2));bottom:calc(24px + var(--pe));width:52px;height:52px;display:grid;place-items:center;border-radius:50%;background:var(--fundo);color:var(--ouro);border:2.5px solid currentColor;box-shadow:0 8px 26px #0C2A1B80;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,visibility .3s,transform .3s,background .2s,color .2s,border-color .2s;-webkit-tap-highlight-color:transparent}
+#volta.on{opacity:1;visibility:visible;transform:none}
+#volta svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+#volta:active{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}
+@media(hover:hover){#volta:hover{background:var(--ouro);border-color:var(--ouro);color:var(--tinta)}}
+@media(prefers-reduced-motion:reduce){#volta{transform:none}}
 #mapa a{position:relative;display:grid;place-items:center;width:32px;min-height:24px}
 #mapa svg{width:28px;height:auto;fill:#7FA590;transition:fill .2s}
 #mapa a:hover svg,#mapa a.on svg{fill:var(--ouro)}
@@ -307,6 +343,9 @@ footer .lei{flex:1 1 320px;max-width:62ch}
  #barra{display:flex;position:fixed;z-index:42;left:0;right:0;bottom:0;padding:26px var(--lado) calc(14px + var(--pe));justify-content:center;pointer-events:none;transition:transform .3s}
  #barra .btn{pointer-events:auto;width:min(100%,520px);box-shadow:0 8px 26px #0C2A1B80}
  #barra.some{transform:translateY(120%)}
+ /* no celular a seta fica acima do botão de orçamento; quando ele some, desce para o canto */
+ #volta{right:var(--lado);bottom:calc(96px + var(--pe));width:48px;height:48px;transition:opacity .3s,visibility .3s,transform .3s,bottom .3s,background .2s,color .2s,border-color .2s}
+ #barra.some~#volta{bottom:calc(18px + var(--pe))}
  #barra[data-b=ouro] .btn{background:var(--tinta);color:#fff}
  #inicio{height:560vh;height:560svh;background:#0D2D1D}
  #palco::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(#0C2A1B00,#0C2A1BE6);pointer-events:none}.pe,#pecas,#caneca,#dentro{z-index:2}

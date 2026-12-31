@@ -16,6 +16,21 @@
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#215B3E" />
 
+  <!-- Classificação etária e política de bebidas alcoólicas -->
+  <meta name="rating" content="mature" />
+  <meta name="age-verification" content="required" />
+  <meta name="alcohol-policy"
+    content="Este site contém conteúdo sobre bebidas alcoólicas e é destinado exclusivamente a maiores de 18 anos. Beba com moderação." />
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-811654947"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'AW-811654947');
+  </script>
+
   <!-- Open Graph / Social Media (WhatsApp, Facebook, LinkedIn) -->
   <meta property="og:site_name" content="ChoppMoc" />
   <meta property="og:locale" content="pt_BR" />
@@ -69,6 +84,7 @@
 </header>
 <div id="menu" class="t"><a href="#inicio">Início</a><a href="#chopps">Chopps</a><a href="#entrega">Entrega</a><a href="#calculadora">Calculadora</a><a href="#industria">Indústria</a><a href="#depoimentos">Depoimentos</a><a href="#contato">Contato</a></div>
 <div id="barra"><a class="btn zap" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z"/></svg>Solicitar orçamento</a></div>
+<a id="volta" href="#inicio" aria-label="Voltar ao início"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 22.5V5.5M6.5 12.5 14 5.5l7.5 7"/></svg></a>
 
 <nav id="mapa" aria-label="Partes do barril">
  <a href="#contato"><svg viewBox="0 0 34 22"><path d="M12 0h10v6h3v4h-4v12h-8V10H9V6h3z"/></svg><span>Pedir</span></a>
@@ -100,11 +116,11 @@
 
 <section id="chopps"><div class="sobe"></div>
  <div class="cab"><div class="miolo"><h2>Escolha o seu chopp</h2><p>Ecobier, vinho no barril Haller e Ice Jazz: a máquina chega pronta no seu evento.</p></div></div>
- <div class="trio">
-  <article class="pn eco"><div class="foto"><img class="so" src="/img/p-eco.webp" alt="Barril Ecobier e caneca de chopp gelada, com gelo" loading="lazy"></div>
+ <div class="trio" data-alvo-largo>
+  <article class="pn eco"><a class="foto" href="#chopp" aria-label="Por que o Chopp Ecobier?"><img class="so" src="/img/p-eco.webp" alt="Barril Ecobier e caneca de chopp gelada, com gelo" loading="lazy"></a>
    <div class="sel"><img src="/img/logo-ecobier.webp" alt="Ecobier Chopp" loading="lazy"></div>
-   <h3>Chopp Ecobier</h3><p>Puro malte, com receita original e malte premium importado.</p><p class="med">Barris de 30 L e 50 L</p>
-   <a class="btn" data-zap="Olá, gostaria de um orçamento para o Chopp Ecobier!" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z"/></svg>Pedir Ecobier</a></article>
+   <h3><a href="#chopp">Chopp Ecobier</a></h3><p>Puro malte, com receita original e malte premium importado.</p><div class="precos"><a data-zap="Olá, quero encomendar 1 barril de 30 L do Chopp Ecobier (R$ 438,00)." href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z"/></svg><span>Barril de 30 L</span><b>R$ 438,00</b></a><a data-zap="Olá, quero encomendar 1 barril de 50 L do Chopp Ecobier (R$ 645,00)." href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z"/></svg><span>Barril de 50 L</span><b>R$ 645,00</b></a></div>
+   <p class="nota">Valor à vista, com entrega em Montes Claros e equipamentos inclusos.</p></article>
   <article class="pn vin"><div class="foto"><img class="keg" src="/img/barril-haller.webp" alt="Barril Haller com o selo Wine Cooler" loading="lazy"><img class="taca" src="/img/p-vinho.webp" alt="Copo de chopp de vinho, com gelo" loading="lazy"></div>
    <div class="sel"><img src="/img/logo-haller.webp" alt="Haller Chopp" loading="lazy"></div>
    <h3>Chopp de vinho</h3><p>Chopp de vinho servido bem gelado, direto do barril Haller.</p>
@@ -113,8 +129,8 @@
   <article class="pn gel" id="gel" data-s="morango"><div class="foto"><img class="so mo" src="/img/p-ice-morango.webp" alt="Barris e copos de Ice Jazz morango, com gelo" loading="lazy"><img class="so li" src="/img/p-ice-limao.webp" alt="Barris e copos de Ice Jazz limão, com gelo e fatias de limão" loading="lazy"></div>
    <div class="sel"><img class="mo" src="/img/logo-icejazz-morango.webp" alt="Ice Jazz" loading="lazy"><img class="li" src="/img/logo-icejazz-limao.webp" alt="" loading="lazy"></div>
    <h3>Chopp de Ice</h3><p>O novo Ice Jazz, nos sabores morango e limão.</p>
-   <fieldset><legend>Sabor</legend><div class="seg"><label>Morango<input type="radio" name="sabor" id="sab-morango" value="morango" checked></label><label>Limão<input type="radio" name="sabor" id="sab-limao" value="limão"></label></div></fieldset>
-   <p class="igual" aria-live="polite"><span class="mo">Você escolheu morango. O preço é o mesmo do limão.</span><span class="li">Você escolheu limão. O preço é o mesmo do morango.</span></p>
+   <div class="opc"><fieldset><legend>Sabor</legend><div class="seg"><label>Morango<input type="radio" name="sabor" id="sab-morango" value="morango" checked></label><label>Limão<input type="radio" name="sabor" id="sab-limao" value="limão"></label></div></fieldset>
+   <p class="igual" aria-live="polite"><span class="mo">Você escolheu morango. O preço é o mesmo do limão.</span><span class="li">Você escolheu limão. O preço é o mesmo do morango.</span></p></div>
    <div class="precos"><a data-l="30" data-v="490,00" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z"/></svg><span>Barril de 30 L</span><b>R$ 490,00</b></a><a data-l="50" data-v="710,00" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#z"/></svg><span>Barril de 50 L</span><b>R$ 710,00</b></a></div>
    <p class="nota">Encomende antecipadamente. Valor à vista, com entrega em Montes Claros e equipamentos inclusos.</p></article>
  </div>
