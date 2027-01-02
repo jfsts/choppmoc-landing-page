@@ -151,9 +151,10 @@ h1 .a,h1 .c{left:var(--lado)}h1 .b,h1 .d{right:var(--lado)}
 @media(hover:hover){.pn:hover .foto>img{transform:translateY(-10px) scale(1.02)}}
 a.foto{display:block;color:inherit}.pn h3 a{color:inherit;text-decoration:none}
 @media(hover:hover){.pn h3 a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}}
-/* computador: os três cards cabem inteiros abaixo do topo; a foto fica com o espaço que sobra, sem passar de quadrada */
+/* computador e tablet deitado: os três cards cabem abaixo do topo e a foto fica com o espaço que sobra. A altura da tela é o mínimo, nunca o limite:
+   em tela baixa ou com letra maior os cards crescem, para a observação embaixo dos preços não ser cortada */
 @media(min-width:861px) and (min-aspect-ratio:1001/1000){
- .pn{--p:clamp(24px,2.4vw,48px);height:calc(100svh - var(--ht,82px));min-height:560px;padding-bottom:clamp(18px,2.4svh,32px)}
+ .pn{--p:clamp(24px,2.4vw,48px);min-height:max(560px,calc(100svh - var(--ht,82px)));padding-bottom:clamp(18px,2.4svh,32px)}
  .pn .foto{aspect-ratio:auto;flex:1 1 0;min-height:150px;max-height:33.34vw}
  .pn .foto .so,.pn.gel .foto .so{left:0;right:0;bottom:2%;margin:0 auto;height:96%;width:auto;max-width:94%;object-fit:contain;object-position:50% 100%}
  .vin .keg{width:auto;height:80%;max-width:72%;object-fit:contain;object-position:0 100%;left:4%;bottom:6%}
@@ -168,8 +169,8 @@ a.foto{display:block;color:inherit}.pn h3 a{color:inherit;text-decoration:none}
  .pn .nota{font-size:14px}
  /* os três cards dividem as mesmas linhas: foto, marca, título, texto, opções, preços e nota ficam na mesma altura */
  @supports (grid-template-rows:subgrid){
-  .trio{grid-template-rows:minmax(150px,1fr) repeat(6,auto);height:calc(100svh - var(--ht,82px));min-height:560px}
-  .pn{display:grid;grid-row:span 7;grid-template-rows:subgrid;height:auto;min-height:0}
+  .trio{grid-template-rows:minmax(150px,1fr) repeat(6,auto);min-height:max(560px,calc(100svh - var(--ht,82px)))}
+  .pn{display:grid;grid-row:span 7;grid-template-rows:subgrid;min-height:0}
   .pn .foto{grid-row:1;max-height:none;min-height:0}
   .pn .sel{grid-row:2}.pn h3{grid-row:3}.pn>p:not(.nota){grid-row:4}.pn .opc{grid-row:5}.pn .precos{grid-row:6}.pn .nota{grid-row:7}
   .pn .sel img{object-position:left bottom}
@@ -347,6 +348,7 @@ footer .lei{flex:1 1 320px;max-width:62ch}
  #volta{right:var(--lado);bottom:calc(96px + var(--pe));width:48px;height:48px;transition:opacity .3s,visibility .3s,transform .3s,bottom .3s,background .2s,color .2s,border-color .2s}
  #barra.some~#volta{bottom:calc(18px + var(--pe))}
  #barra[data-b=ouro] .btn{background:var(--tinta);color:#fff}
+ .pn .foto{aspect-ratio:auto;height:100vw}
  #inicio{height:560vh;height:560svh;background:#0D2D1D}
  #palco::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(#0C2A1B00,#0C2A1BE6);pointer-events:none}.pe,#pecas,#caneca,#dentro{z-index:2}
  #cena{-webkit-mask:linear-gradient(#0000 1%,#000 9%);mask:linear-gradient(#0000 1%,#000 9%);height:min(80vh,142vw);height:min(80svh,142vw);bottom:calc(50px + var(--pe))}
